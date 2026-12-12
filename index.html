@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>江湖求生：武林爭霸</title>
+<title>江湖求生：武林爭霸｜俠客篇</title>
 <style>
 :root{--gold:#e8c982;--ink:#171b1a;--paper:#e9e2cf}
 *{box-sizing:border-box}body{margin:0;background:#111715;color:#eee8d8;font-family:"Noto Serif TC","Microsoft JhengHei",serif}
@@ -25,18 +25,51 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .card{background:#202c27;border:1px solid #8e805e;border-radius:10px;padding:14px;text-align:left;color:#eee8d8;min-height:130px}
 .card b{display:block;color:var(--gold);font-size:17px;margin-bottom:7px}.card small{color:#c5bead;line-height:1.6}
 @media(max-width:650px){#wrap{padding:8px}.cards{grid-template-columns:1fr}.panel{padding:16px}.panel h2{font-size:22px}.pill{font-size:11px;padding:5px 8px}}
+
+body{background:radial-gradient(ellipse at top,#3b3024,#111715 75%);color:#332719}
+header .sub{color:#c7b58e}
+h1{color:#e5cc91;text-shadow:0 2px 8px #000}
+#gamebox{border:3px solid #9c7a42;border-radius:5px;box-shadow:0 0 0 4px #21180f,0 20px 70px #000}
+#hud .pill{background:linear-gradient(135deg,#33271cdd,#17120ddd);border:1px solid #c5a56a;color:#f1dfb8;border-radius:3px;font-family:serif}
+#bottom{color:#d6c49b}
+#overlay{background:linear-gradient(90deg,#17120dcc,#1d1712dd);backdrop-filter:blur(2px)}
+.panel{max-width:780px;background:linear-gradient(135deg,#ead9ad,#c8ad78);border:5px ridge #805b2d;border-radius:3px;color:#332719;box-shadow:0 15px 55px #000d,inset 0 0 30px #fff5}
+.panel h2{color:#5b321c;text-shadow:0 1px #fff8;border-bottom:2px solid #9a7746;padding-bottom:10px}
+.panel p{color:#4a3825}
+button{background:linear-gradient(#f7e9c5,#c8a76b);border:2px ridge #8b6738;border-radius:3px;color:#392717;box-shadow:inset 0 1px #fff8}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.cards{gap:12px}
+.card{background:linear-gradient(135deg,#f0e2bd,#c9ae7a);border:3px ridge #8a693c;border-radius:3px;color:#3a2b1b}
+.card b{color:#713b20}
+.card small{color:#59452e}
+.hero-select{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.hero-choice{padding:0;overflow:hidden;text-align:left;min-height:0;background:#e7d4a8}
+.hero-choice img{width:100%;height:155px;object-fit:cover;display:block;border-bottom:3px ridge #8b6738}
+.hero-choice span{display:block;padding:8px 10px;font-weight:bold;color:#60391e}
+.hero-choice em{display:block;padding:0 10px 10px;font-size:12px;color:#59452e;font-style:normal}
+.hero-choice.selected{outline:4px solid #8c3927;outline-offset:2px}
+@media(max-width:650px){.hero-select{grid-template-columns:1fr}.hero-choice{display:grid;grid-template-columns:100px 1fr}.hero-choice img{height:100%;min-height:100px;grid-row:span 2}.hero-choice span,.hero-choice em{padding:8px}}
+
 </style></head>
 <body><div id="wrap">
-<header><div><h1>江湖求生：武林爭霸</h1><div class="sub">WUXIA SURVIVORS · PROTOTYPE 0.2</div></div><div class="sub">水墨江湖 · 生存試煉</div></header>
+<header><div><h1>江湖求生：武林爭霸</h1><div class="sub">WUXIA SURVIVORS · 俠客篇 · 美術重製 0.3</div></div><div class="sub">水墨江湖 · 生存試煉</div></header>
 <div id="gamebox"><canvas id="c" width="1280" height="720"></canvas>
 <div id="hud"><div class="pill" id="stats">第 1 / 20 波　修為 0</div><div class="pill" id="life">氣血 100 / 100</div></div>
-<div id="overlay"><div class="panel" id="panel"><h2>江湖風雲起</h2><p>踏入武林試煉，修習絕學、尋覓奇物，在二十波攻勢中殺出一條生路。<br>武學將自動施展，身法與走位由你掌握。</p><p>操作：WASD / 方向鍵移動　・　升級時按 1、2、3 選擇</p><button id="start">開始闖蕩江湖</button></div></div>
+<div id="overlay"><div class="panel" id="panel"><h2>江湖風雲起</h2>
+<p>少俠，江湖路遠。選擇你的出身，踏入二十波生死試煉。</p>
+<div class="hero-select">
+<button class="hero-choice selected" data-hero="sword"><img src="assets/swordsman.jpg"><span>無名劍客</span><em>劍法凌厲，攻守均衡</em></button>
+<button class="hero-choice" data-hero="master"><img src="assets/master.jpg"><span>隱世掌門</span><em>內功深厚，氣血較高</em></button>
+<button class="hero-choice" data-hero="young"><img src="assets/young_heroine.jpg"><span>江湖少俠</span><em>身法輕靈，移動迅捷</em></button>
+</div>
+<p>操作：WASD / 方向鍵移動　・　武學自動施展　・　升級按 1、2、3 選擇</p>
+<button id="start">開始闖蕩江湖</button></div></div>
 </div><div id="bottom"><span>WASD 移動 · 武學自動攻擊 · 升級選擇武學</span><span>ESC 暫停 / 繼續　|　Enter 開始或重新開始</span></div>
 </div>
 <script>
 (()=>{
 const c=document.getElementById('c'),ctx=c.getContext('2d'),overlay=document.getElementById('overlay'),panel=document.getElementById('panel'),stats=document.getElementById('stats'),life=document.getElementById('life');
-const W=1280,H=720;let state='title',keys={},last=0,elapsed=0,wave=1,xp=0,level=1,kills=0,spawnT=0,attackT=0,player,enemies=[],shots=[],particles=[],choices=[],upgrades=[],pausedFrom='play';
+const W=1280,H=720;let selectedHero='sword';let state='title',keys={},last=0,elapsed=0,wave=1,xp=0,level=1,kills=0,spawnT=0,attackT=0,player,enemies=[],shots=[],particles=[],choices=[],upgrades=[],pausedFrom='play';
 const skills=[
 {name:'太岳三青峰',desc:'劍氣飛出，追擊最近的敵人。',type:'sword',damage:24,rate:.8},
 {name:'混元掌',desc:'掌勁震盪，對周圍敵人造成傷害。',type:'palm',damage:32,rate:2.4},
@@ -45,7 +78,10 @@ const skills=[
 {name:'劍宗心法',desc:'凝聚劍意，提升所有外功傷害。',type:'power',damage:0,rate:0},
 {name:'金雁功',desc:'步法精妙，受到傷害降低。',type:'guard',damage:0,rate:0}
 ];
-function reset(){elapsed=0;wave=1;xp=0;level=1;kills=0;spawnT=0;attackT=0;enemies=[];shots=[];particles=[];upgrades=[];player={x:W/2,y:H/2,hp:100,max:100,speed:245,damage:1,guard:0,skills:['太岳三青峰']};state='play';overlay.style.display='none';last=performance.now()}
+function reset(){elapsed=0;wave=1;xp=0;level=1;kills=0;spawnT=0;attackT=0;enemies=[];shots=[];particles=[];upgrades=[];player={x:W/2,y:H/2,hp:100,max:100,speed:245,damage:1,guard:0,skills:['太岳三青峰']};
+if(selectedHero==='master'){player.max=125;player.hp=125;player.damage=1.08}
+if(selectedHero==='young'){player.speed=285;player.guard=.04}
+state='play';overlay.style.display='none';last=performance.now()}
 function panelShow(title,body,buttons){panel.innerHTML=`<h2>${title}</h2><p>${body}</p>${buttons||''}`;overlay.style.display='flex'}
 function rand(a,b){return a+Math.random()*(b-a)}
 function spawn(){let a=Math.random()*Math.PI*2,r= Math.random()<.5? -35: (Math.random()<.5?W+35:rand(0,H));let ex,ey;if(r<0||r>W){ex=r;ey=rand(0,H)}else{ex=rand(0,W);ey=Math.random()<.5?-35:H+35}
@@ -54,7 +90,7 @@ let hp=(14+wave*3)*(boss?15:1);enemies.push({x:ex,y:ey,hp,max:hp,speed:boss?45:r
 function gain(n){xp+=n;let need=20+level*13;if(xp>=need){xp-=need;level++;chooseUpgrade()}}
 function chooseUpgrade(){state='upgrade';choices=[];let pool=skills.filter(s=>!player.skills.includes(s.name)||['紫霞神功','華山身法','劍宗心法','金雁功'].includes(s.name));while(choices.length<3&&pool.length){let i=Math.floor(Math.random()*pool.length),s=pool.splice(i,1)[0];choices.push(s)}
 let cards=choices.map((s,i)=>`<button class="card" data-i="${i}"><b>${i+1}. ${s.name}</b><small>${s.desc}</small></button>`).join('');
-panelShow('武學參悟','突破境界！選擇一項武學或心法。',`<div class="cards">${cards}</div>`);panel.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
+panelShow('武學參悟','突破境界！前輩留下三卷秘笈，擇一修習。',`<div class="cards">${cards}</div>`);panel.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
 function pick(i){let s=choices[i];if(!player.skills.includes(s.name))player.skills.push(s.name);else if(s.type==='heal'){player.max+=20;player.hp=Math.min(player.max,player.hp+35)}else if(s.type==='speed')player.speed+=22;else if(s.type==='power')player.damage+=.25;else if(s.type==='guard')player.guard=Math.min(.5,player.guard+.08);else player.damage+=.15;state='play';overlay.style.display='none'}
 function hit(e,d){e.hp-=d;e.hit=.12;for(let i=0;i<5;i++)particles.push({x:e.x,y:e.y,vx:rand(-90,90),vy:rand(-90,90),t:.3});if(e.hp<=0){kills++;gain(e.boss?20:4);if(e.boss){for(let i=0;i<12;i++)particles.push({x:e.x,y:e.y,vx:rand(-160,160),vy:rand(-160,160),t:.8})}enemies.splice(enemies.indexOf(e),1)}}
 function nearest(){return enemies.reduce((a,e)=>!a||Math.hypot(e.x-player.x,e.y-player.y)<Math.hypot(a.x-player.x,a.y-player.y)?e:a,null)}
@@ -67,7 +103,7 @@ if(player.skills.includes('混元掌')){player.palmT=(player.palmT||0)-dt;if(pla
 for(let e of enemies){let vx=player.x-e.x,vy=player.y-e.y,l=Math.hypot(vx,vy)||1;e.x+=vx/l*e.speed*dt;e.y+=vy/l*e.speed*dt;if(l<e.r+20){player.hp-=dt*(e.boss?25:13)*(1-player.guard)}if(e.hit>0)e.hit-=dt}
 for(let s of shots){if(!s.target||!enemies.includes(s.target)){s.t=0;continue}let vx=s.target.x-s.x,vy=s.target.y-s.y,l=Math.hypot(vx,vy)||1;s.x+=vx/l*s.spd*dt;s.y+=vy/l*s.spd*dt;if(l<18){hit(s.target,s.d);s.t=0}s.t-=dt}shots=shots.filter(s=>s.t>0);
 for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.t-=dt}particles=particles.filter(p=>p.t>0);
-if(player.hp<=0){state='dead';panelShow('俠客倒下','本次試煉結束。擊敗敵人：'+kills+'　達到波數：'+wave,'<button id="again">重新闖蕩</button>');document.getElementById('again').onclick=reset}
+if(player.hp<=0){state='dead';panelShow('俠客倒下','本次試煉結束。擊敗敵人：'+kills+'　達到波數：'+wave,'<button id="again">再入江湖</button>');document.getElementById('again').onclick=reset}
 if(elapsed>=480){state='win';panelShow('武林至尊','你成功通過二十波試煉！擊敗敵人：'+kills,'<button id="again">再戰一場</button>');document.getElementById('again').onclick=reset}
 stats.textContent=`第 ${wave} / 20 波　修為 ${xp}　境界 ${level}　擊敗 ${kills}`;life.textContent=`氣血 ${Math.ceil(player.hp)} / ${player.max}`;
 }
@@ -82,6 +118,10 @@ for(let p of particles){ctx.fillStyle='#e9d39a';ctx.globalAlpha=Math.max(0,p.t*2
 if(player){ctx.fillStyle='#d9c9a2';ctx.beginPath();ctx.ellipse(player.x,player.y+12,19,8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d9d0b9';ctx.beginPath();ctx.arc(player.x,player.y,17,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8c352d';ctx.fillRect(player.x-17,player.y+4,34,8);ctx.strokeStyle='#f1dfb6';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(player.x+10,player.y-5);ctx.lineTo(player.x+33,player.y-28);ctx.stroke();ctx.fillStyle='#eee3c9';ctx.font='16px serif';ctx.textAlign='center';ctx.fillText('華山弟子',player.x,player.y-28)}
 ctx.fillStyle='#d9d0b9';ctx.globalAlpha=.45;ctx.font='18px serif';ctx.fillText('華 山 論 劍 · 生 死 試 煉',W/2,H-22);ctx.globalAlpha=1}
 function loop(t){let dt=Math.min(.04,(t-last)/1000||0);last=t;if(state==='play')update(dt);draw();requestAnimationFrame(loop)}
+panel.querySelectorAll('[data-hero]').forEach(b=>b.onclick=()=>{
+ selectedHero=b.dataset.hero;
+ panel.querySelectorAll('[data-hero]').forEach(x=>x.classList.toggle('selected',x===b));
+});
 document.getElementById('start').onclick=reset;
 window.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key==='Escape'){if(state==='play'){state='pause';pausedFrom='play';panelShow('暫歇片刻','江湖風雨未停，準備好再繼續。','<button id="resume">繼續闖蕩</button>');document.getElementById('resume').onclick=()=>{state='play';overlay.style.display='none'}}else if(state==='pause'){state='play';overlay.style.display='none'}}if(['1','2','3'].includes(e.key)&&state==='upgrade')pick(+e.key-1);if(e.key==='Enter'&&(state==='title'||state==='dead'||state==='win'))reset()});
 window.addEventListener('keyup',e=>keys[e.key]=false);
